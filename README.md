@@ -4,7 +4,7 @@
 ![rank](https://make.fun/badge/u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012/mojizaizai/sliding-15-puzzle-blitz/rank.svg)
 ![reward](https://make.fun/badge/u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012/mojizaizai/sliding-15-puzzle-blitz/reward.svg)
 
-Competition: https://make.fun/bounty/u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012
+Competition: [Sliding 15-Puzzle Blitz on make.fun](https://make.fun/bounty/u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012)
 
 Entry for the make.fun competition
 `u-bryanphan-sliding-15-puzzle-blitz-fastest-solver-15911012`.
