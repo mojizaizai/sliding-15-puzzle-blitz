@@ -7,8 +7,8 @@ Each group table stores, for every placement of its five tiles, how many more
 moves than Manhattan distance are needed to bring those tiles home (the
 minimum over blank positions), precomputed offline by 0-1 BFS in the abstract
 space where moving a group tile costs 1 and moving any other tile costs 0.
-The tables are kept in table.txt (lzma-compressed, base64 text) and unpacked
-once per run.  A transposition table prunes states revisited at no smaller
+The tables are kept in table.txt (lzma-compressed, base64 text, wrapped in
+long 10000-character lines) and unpacked once per run.  A transposition table prunes states revisited at no smaller
 depth within one iteration, children are tried in increasing heuristic order,
 and partition excesses are evaluated lazily so a child already pruned by one
 partition skips the rest.  The search proves optimality: it only returns a
@@ -49,6 +49,7 @@ MOVES = [[tuple(c for c in _NB[b] if c != prev) for prev in range(-1, 16)]
 
 
 def load_tables():
+    # Strip all whitespace to join the long wrapped base64 lines in table.txt.
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "table.txt")
     with open(path, "rb") as fh:
         text = b"".join(fh.read().split())
@@ -186,6 +187,7 @@ def solve(board):
 
 
 def main():
+    # Input holds consecutive boards (16 numbers each); output one answer per line.
     if len(sys.argv) >= 3:
         in_path, out_path = sys.argv[1], sys.argv[2]
     else:
